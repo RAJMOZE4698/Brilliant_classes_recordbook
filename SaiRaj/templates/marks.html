@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block c %}
+<h1>{{ex.name}} · {{ex.class}}</h1><form class="card"><select name="student" onchange="this.form.submit()"><option value="">Select student</option>{% for r in rows %}<option value="{{r.id}}" {{'selected' if r.id==sid}}>{{r.name}}</option>{% endfor %}</select></form>
+{% if sid %}<form method="post" class="card scroll"><input type="hidden" name="csrf" value="{{session.csrf}}"><table><tr><th>Subject<th>Marks<th>Out of</tr>{% for x in subs %}<tr><td>{{x}}<td><input type="number" step="0.01" min="0" name="score{{loop.index0}}" value="{{old[x].score if x in old}}"><td><input type="number" step="0.01" min="1" name="total{{loop.index0}}" value="{{old[x].total if x in old else 100}}"></tr>{% endfor %}</table><button>Save marks</button></form>{% if old %}<a class="btn" href="/marksheet/{{ex.id}}/{{sid}}">View marksheet</a>{% endif %}{% endif %}
+{% endblock %}

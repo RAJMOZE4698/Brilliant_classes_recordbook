@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block c %}
+<h1>{{'Edit' if s.id else 'New'}} admission</h1><form method="post" enctype="multipart/form-data" class="card grid"><input type="hidden" name="csrf" value="{{session.csrf}}">
+{% for k,t,y in [('name','Student full name','text'),('mobile','Student contact','tel'),('parent_mobile','Parent contact','tel'),('occupation','Parent occupation','text'),('school','School / College','text'),('last_result','Last year result','text'),('dob','Date of birth','date'),('admitted','Admission date','date'),('fee_total','Total fees ₹','number')] %}
+<label>{{t}}<input type="{{y}}" name="{{k}}" value="{{s[k] if s[k] is defined and s[k] is not none else (today if k=='admitted' else '')}}" {{'' if k in ['occupation','last_result'] else 'required'}} {% if y=='tel' %}pattern="[6-9][0-9]{9}" maxlength="10"{% endif %} {% if y=='number' %}min="0" step="0.01"{% endif %}></label>{% endfor %}
+{% for k,t,o in [('class','Standard',classes),('coaching','Coaching type',types)] %}<label>{{t}}<select name="{{k}}" required>{% for x in o %}<option {{'selected' if s[k]==x}}>{{x}}</option>{% endfor %}</select></label>{% endfor %}
+<label>Address<textarea name="address" required>{{s.address}}</textarea></label><label>Photograph (JPG/PNG, max 3 MB)<input type="file" name="photo" accept="image/jpeg,image/png"></label><button>Save student</button></form>
+{% endblock %}

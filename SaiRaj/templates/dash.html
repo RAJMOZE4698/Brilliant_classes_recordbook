@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block c %}
+<h1>Dashboard</h1><div class="grid">
+{% for t,v in [('Total students',s.total),('Present today',s.present),('Marked today',s.marked),('Fees collected ₹',s.paid|int),('Fees pending ₹',s.pending|int)] %}<div class="card stat">{{t}}<b data-n="{{v}}">{{v}}</b></div>{% endfor %}
+{% for r in types %}<div class="card stat">{{r.k}}<b data-n="{{r.n}}">{{r.n}}</b></div>{% endfor %}</div>
+<div class="card"><h2>Class-wise students</h2>{% for r in cls %}<a href="/students?class={{r.k}}" class="bar"><span>{{r.k}}</span><i style="width:{{r.n*50/s.total}}%"></i>{{r.n}}</a>{% else %}No students yet{% endfor %}</div>
+<div class="card"><h2>Recent admissions</h2>{% for r in recent %}<p><a href="/students/{{r.id}}">{{r.name}}</a> · {{r.class}} · {{r.admitted}}</p>{% else %}None yet{% endfor %}</div>
+<div class="card"><h2>Upcoming exams</h2>{% for e in exams %}<p><a href="/exams/{{e.id}}">{{e.name}}</a> · {{e.class}} · {{e.day}}</p>{% else %}None scheduled{% endfor %}</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{inst.name}}</title><link rel="stylesheet" href="/static/style.css"><link rel="manifest" href="/static/manifest.json">
+<meta name="theme-color" content="#0a1633"><link rel="apple-touch-icon" href="/static/icon-192.png"></head><body>
+{% if session.uid %}<nav><b>✦ {{inst.name}}</b><button onclick="document.body.classList.toggle('open')">☰</button><div>
+{% for u,t in [('/','🏠 Dashboard'),('/students/new','➕ Add Student'),('/students','👥 All Students & Profiles'),('/students?coaching=Regular Coaching','📘 Regular'),('/students?coaching=Personal Coaching','⭐ Personal'),('/students#filter','🏫 Class-wise'),('/students?recent=1','🆕 Recent'),('/attendance','🗓 Attendance'),('/fees','₹ Fees'),('/exams','📝 Exams'),('/settings','⚙ Settings')] %}<a href="{{u}}">{{t}}</a>{% endfor %}
+<form method="post" action="/logout"><input type="hidden" name="csrf" value="{{session.csrf}}"><button>Logout</button></form></div></nav>{% endif %}
+<main>{% for m in get_flashed_messages() %}<p class="card flash">{{m}}</p>{% endfor %}{% block c %}{% endblock %}</main>
+<script src="/static/app.js"></script></body></html>

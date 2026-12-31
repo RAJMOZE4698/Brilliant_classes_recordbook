@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block c %}
+<h1>Students ({{rows|length}})</h1><form class="card grid" id="filter"><input name="q" placeholder="Name, ID, class or mobile" value="{{request.args.q}}">
+{% for k,o in [('class',classes),('coaching',types)] %}<select name="{{k}}"><option value="">All {{k}}</option>{% for x in o %}<option {{'selected' if request.args[k]==x}}>{{x}}</option>{% endfor %}</select>{% endfor %}<button>Search</button></form>
+<div class="card scroll"><table><tr><th>ID<th>Name<th>Class<th>Coaching<th>Mobile<th>Admitted</tr>{% for r in rows %}<tr><td>{{r.code}}<td><a href="/students/{{r.id}}">{{r.name}}</a><td>{{r.class}}<td>{{r.coaching}}<td><a href="tel:{{r.mobile}}">{{r.mobile}}</a><td>{{r.admitted}}</tr>{% endfor %}</table></div>
+{% endblock %}

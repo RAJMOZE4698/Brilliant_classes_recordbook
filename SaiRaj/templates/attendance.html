@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block c %}
+<h1>Attendance</h1><form class="card grid noprint"><select name="class">{% for x in classes %}<option {{'selected' if x==cl}}>{{x}}</option>{% endfor %}</select><input type="date" name="day" value="{{day}}"><input type="month" name="month" value="{{month}}"><button>Show</button></form>
+{% if rows %}<form method="post" class="card scroll noprint"><input type="hidden" name="csrf" value="{{session.csrf}}"><h2>{{cl}} · {{day}}</h2><table>{% for r in rows %}<tr><td>{{r.name}}<td>{% for v in ['Present','Absent','Leave'] %}<label class="pick"><input type="radio" name="s{{r.id}}" value="{{v}}" {{'checked' if r.status==v}} required>{{v}}</label>{% endfor %}</tr>{% endfor %}</table><button>Save attendance</button></form>{% else %}<p>Choose a class with students and press Show.</p>{% endif %}
+<div class="card scroll"><h2>Monthly report {{month}} {{cl}}</h2><table><tr><th>Name<th>Present<th>Absent<th>Leave</tr>{% for r in rep %}<tr><td>{{r.name}}<td>{{r.p}}<td>{{r.a}}<td>{{r.l}}</tr>{% endfor %}</table><button class="noprint" onclick="print()">Print</button></div>
+{% endblock %}

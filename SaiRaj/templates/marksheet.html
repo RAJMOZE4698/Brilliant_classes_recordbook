@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block c %}
+<div class="card"><h2>{{inst.name}}</h2><p>{{inst.head}} · {{inst.contact}}</p><h2>Marksheet: {{ex.name}} ({{ex.day}})</h2><p>{{s.name}} · {{s.code}} · {{s.class}}<br>Previous year result: {{s.last_result or '-'}}</p><table><tr><th>Subject<th>Marks<th>Out of</tr>{% for r in rows %}<tr><td>{{r.subject}}<td>{{r.score}}<td>{{r.total}}</tr>{% endfor %}</table>
+{% set sc=rows|sum('score') %}{% set tt=rows|sum('total') %}{% set pc=sc*100/tt %}<p><b>Total {{sc}}/{{tt}} · {{'%.2f'|format(pc)}}% · Grade {{grade(pc)}}</b></p></div><button class="noprint" onclick="print()">Print marksheet</button>
+{% endblock %}

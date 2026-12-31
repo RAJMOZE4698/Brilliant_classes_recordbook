@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block c %}
+<div class="card"><h2>{{inst.name}}</h2><p>{{inst.head}} · {{inst.contact}}</p>{% if s.photo %}<img class="photo" src="/photo/{{s.id}}" alt="Photo">{% endif %}<h1>{{s.name}} <small>{{s.code}}</small></h1><dl>
+{% for k in ['class','coaching','school','dob','admitted','mobile','parent_mobile','occupation','address','last_result'] %}<dt>{{k|replace('_',' ')|title}}<dd>{{s[k] or '-'}}{% endfor %}</dl>
+<p>Fees ₹{{s.fee_total}} · Paid ₹{{paid}} · <b>Remaining ₹{{s.fee_total-paid}}</b></p></div>
+<p class="noprint"><a class="btn" href="/students/{{s.id}}/edit">Edit</a> <button onclick="print()">Print</button></p>
+<div class="card"><h2>Exam performance</h2>{% if results %}<p>Overall: {{'%.1f'|format(results|sum('score')*100/results|sum('total'))}}%</p>{% endif %}{% for r in results %}<p><a href="/marksheet/{{r.id}}/{{s.id}}">{{r.name}}</a> · {{r.score}}/{{r.total}}</p>{% endfor %}</div>
+<div class="card"><h2>Payments</h2>{% for p in payments %}<p><a href="/receipt/{{p.id}}">#{{p.id}}</a> · {{p.paid_on}} · ₹{{p.amount}} · {{p.method}}</p>{% endfor %}</div>
+<div class="card"><h2>Attendance history</h2>{% for a in att %}<p>{{a.day}} · {{a.status}}</p>{% endfor %}</div>
+<form method="post" action="/students/{{s.id}}/delete" class="noprint" onsubmit="return confirm('Delete this student and ALL their fees, attendance and marks?')"><input type="hidden" name="csrf" value="{{session.csrf}}"><button class="danger">Delete student</button></form>
+{% endblock %}

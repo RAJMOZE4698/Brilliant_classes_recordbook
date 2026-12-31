@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block c %}
+<h1>Settings</h1><form method="post" class="card"><input type="hidden" name="csrf" value="{{session.csrf}}">{% for k,t in [('name','Institute name'),('head','Head'),('contact','Contact')] %}<label>{{t}}<input name="{{k}}" value="{{inst[k]}}"></label>{% endfor %}<label>Coaching types (comma separated)<input name="coaching" value="{{inst.coaching}}"></label><label>Classes and subjects (one per line, "Class: subject, subject")<textarea name="classes" rows="14">{{inst.classes}}</textarea></label><button>Save</button></form>
+<form method="post" class="card"><input type="hidden" name="csrf" value="{{session.csrf}}"><h2>Change password</h2><input type="password" name="old" placeholder="Current password" required><input type="password" name="new" placeholder="New password (8+)" minlength="8" required><button>Change</button></form><a class="btn" href="/export">Download backup (CSV zip)</a>
+{% endblock %}

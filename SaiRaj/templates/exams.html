@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block c %}
+<h1>Examinations</h1><form method="post" class="card grid"><input type="hidden" name="csrf" value="{{session.csrf}}"><input name="name" placeholder="Exam name" required><select name="class">{% for x in classes %}<option>{{x}}</option>{% endfor %}</select><input type="date" name="day" required><button>Add exam</button></form>
+<div class="card">{% for e in rows %}<p><a href="/exams/{{e.id}}">{{e.name}}</a> · {{e.class}} · {{e.day}}</p>{% else %}No exams yet{% endfor %}</div>
+{% endblock %}

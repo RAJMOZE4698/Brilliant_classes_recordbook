@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block c %}
+<h1>Fees</h1><form method="post" class="card grid"><input type="hidden" name="csrf" value="{{session.csrf}}"><select name="student" required><option value="">Select student</option>{% for r in rows if r.fee_total>r.paid %}<option value="{{r.id}}">{{r.name}} ({{r.code}}) due ₹{{r.fee_total-r.paid}}</option>{% endfor %}</select>
+<input type="number" name="amount" min="1" step="0.01" placeholder="Amount" required><input type="date" name="paid_on" value="{{today}}" required><select name="method"><option>Cash<option>UPI<option>Bank transfer<option>Cheque<option>Card</select><button>Record payment</button></form>
+{% for title,list in [('Pending fees',rows|list),('All fee records',rows)] %}<div class="card scroll"><h2>{{title}}</h2><table><tr><th>Student<th>Total<th>Paid<th>Remaining</tr>{% for r in list if loop.index and (title!='Pending fees' or r.fee_total>r.paid) %}<tr><td><a href="/students/{{r.id}}">{{r.name}}</a><td>{{r.fee_total}}<td>{{r.paid}}<td>{{r.fee_total-r.paid}}</tr>{% endfor %}</table></div>{% endfor %}
+<div class="card scroll"><h2>Payment history</h2><table>{% for p in hist %}<tr><td><a href="/receipt/{{p.id}}">#{{p.id}}</a><td>{{p.name}}<td>{{p.paid_on}}<td>₹{{p.amount}}<td>{{p.method}}</tr>{% endfor %}</table></div>
+{% endblock %}

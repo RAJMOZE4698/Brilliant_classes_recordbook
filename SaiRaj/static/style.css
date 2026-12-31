@@ -1,0 +1,15 @@
+:root{--g:#d9b45b}*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#060d22,#0f2150) fixed;min-height:100vh}
+a{color:var(--g)}h1,h2{color:var(--g);margin-top:0}
+nav{position:fixed;inset:0 auto 0 0;width:230px;background:#08112b;border-right:1px solid #d9b45b55;padding:16px;overflow:auto}nav a,nav>b{display:block;padding:10px;color:#fff;text-decoration:none;border-radius:8px}nav a:hover{background:#d9b45b33}nav>button{display:none}
+main{padding:20px}nav~main{margin-left:230px}
+.card{background:#ffffff12;border:1px solid #ffffff2a;border-radius:16px;padding:18px;margin-bottom:16px;backdrop-filter:blur(10px);box-shadow:0 12px 30px #0006}
+.narrow{max-width:380px;margin:10vh auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.stat{transition:transform .25s}.stat:hover{transform:perspective(600px) rotateX(7deg) translateY(-5px)}.stat b{display:block;font-size:2rem;color:var(--g)}
+input,select,textarea,button,.btn{font:inherit;font-size:16px;width:100%;min-height:44px;padding:9px;margin:4px 0;border-radius:9px;border:1px solid #fff4;background:#fff;color:#0a1633}
+button,.btn{width:auto;display:inline-block;background:linear-gradient(#f0d488,#b98f35);font-weight:600;cursor:pointer;text-decoration:none;padding-inline:20px}.danger{background:#e56b6b}
+.pick{display:inline-block;margin-right:12px;padding:8px 0}.pick input{width:auto;min-height:0;margin-right:4px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{padding:9px;text-align:left;border-bottom:1px solid #fff2}
+.bar{display:flex;align-items:center;gap:8px;margin:6px 0}.bar span{width:130px}.bar i{height:12px;background:var(--g);border-radius:6px;animation:grow 1s}@keyframes grow{from{width:0}}
+.photo{float:right;width:110px;height:130px;object-fit:cover;border-radius:10px}dt{color:var(--g);font-size:.8rem}dd{margin:0 0 8px}.flash{border-color:var(--g)}
+@media(max-width:800px){nav{position:static;width:auto}nav>b{display:inline-block}nav>button{display:inline-block;float:right}nav>div{display:none}.open nav>div{display:block}nav~main{margin:0;padding:12px}}
+@media print{nav,.noprint,.flash,button,.btn{display:none!important}body{background:#fff;color:#000}nav~main{margin:0}h1,h2,a,dt{color:#000}.card{box-shadow:none;border-color:#999}}

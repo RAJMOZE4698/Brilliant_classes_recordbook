@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block c %}
+<div class="card"><h2>{{inst.name}}</h2><p>{{inst.head}} · {{inst.contact}}</p><h2>Fee receipt #{{p.id}}</h2><p>Date: {{p.paid_on}}<br>Student: {{s.name}} ({{s.code}}), {{s.class}}<br>Amount paid: <b>₹{{p.amount}}</b> by {{p.method}}<br>Total fees: ₹{{s.fee_total}}<br>Balance after this receipt: ₹{{s.fee_total-upto}}</p><br><p>Authorised signature: ____________</p></div><button class="noprint" onclick="print()">Print receipt</button>
+{% endblock %}
